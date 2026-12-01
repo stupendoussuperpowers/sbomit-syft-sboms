@@ -1,0 +1,18 @@
+# Name the attestation explicitly. Found in the scan target, read through syft's resolver.
+# Run: ./bin/syft scan dir:. -c .syft.intree.yaml
+sbomit:
+  enable: true
+  attestations:
+    - build.attestation.json
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-intree.log
+
+output:
+  - syft-table
+  - json=out/sbom-intree.json
+
+exclude:
+  - ./bin/**
+  - ./out/**

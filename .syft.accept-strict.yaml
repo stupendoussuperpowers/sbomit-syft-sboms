@@ -1,0 +1,19 @@
+# Accept rules: only pip downloads count (pip path evidence is ignored), with prune to show the cost.
+# Run: ./bin/syft scan dir:. -c .syft.accept-strict.yaml
+sbomit:
+  enable: true
+  prune: true
+  accept:
+    pip: [download]
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-accept-strict.log
+
+output:
+  - syft-table
+  - json=out/sbom-accept-strict.json
+
+exclude:
+  - ./bin/**
+  - ./out/**

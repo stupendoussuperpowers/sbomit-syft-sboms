@@ -1,0 +1,33 @@
+# Default: picked up automatically by `./bin/syft scan dir:.`. Every sbomit option, annotated.
+# Check what syft actually loaded with: ./bin/syft config --load
+sbomit:
+  enable: true
+
+  # Attestations to use: paths or globs in the scan target, or host paths (relative to where syft runs) when
+  # they match nothing there. Empty: every *.attestation.json, *.intoto.json(l), *.dsse.json, *.att in the
+  # scan target. A named attestation that is found nowhere, or can't be resolved, fails the scan.
+  # attestations:
+  #   - build.attestation.json
+
+  # Remove cataloged packages the attestations don't corroborate, in every ecosystem sbomit can resolve
+  # (pypi, conda, golang, cargo, npm, maven). Packages of other types are untouched.
+  prune: false
+
+  # Per package manager: which evidence alone is enough to add a package (or keep it when pruning).
+  #   path     - an attested file the package owns (it was installed)
+  #   download - the registry artifact was fetched (network trace)
+  # '*' covers package managers without their own entry. Entries override the defaults
+  # ('*': [path], npm: [path, download]) key by key; anything left out keeps its default.
+  accept: {}
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan.log
+
+output:
+  - syft-table
+  - json=out/sbom.json
+
+exclude:
+  - ./bin/**
+  - ./out/**

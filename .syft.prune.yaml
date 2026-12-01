@@ -1,0 +1,18 @@
+# Prune: drop cataloged packages no attestation corroborates, in every ecosystem sbomit can resolve
+# (pypi, conda, golang, cargo, npm, maven). Packages of other types (debs etc.) are untouched.
+# Run: ./bin/syft scan dir:. -c .syft.prune.yaml
+sbomit:
+  enable: true
+  prune: true
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-prune.log
+
+output:
+  - syft-table
+  - json=out/sbom-prune.json
+
+exclude:
+  - ./bin/**
+  - ./out/**

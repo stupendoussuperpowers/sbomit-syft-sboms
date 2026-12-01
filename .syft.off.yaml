@@ -1,0 +1,16 @@
+# Baseline: SBOMit off. Compare any other run against out/sbom-off.json.
+# Run: ./bin/syft scan dir:. -c .syft.off.yaml
+sbomit:
+  enable: false
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-off.log
+
+output:
+  - syft-table
+  - json=out/sbom-off.json
+
+exclude:
+  - ./bin/**
+  - ./out/**

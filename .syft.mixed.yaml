@@ -1,0 +1,21 @@
+# In-tree + host together: build.attestation.json from the scan target, build.statement.json from the
+# host (excluded below). Each name is looked up on its own, so both are used.
+# Run: ./bin/syft scan dir:. -c .syft.mixed.yaml
+sbomit:
+  enable: true
+  attestations:
+    - build.attestation.json
+    - build.statement.json
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-mixed.log
+
+output:
+  - syft-table
+  - json=out/sbom-mixed.json
+
+exclude:
+  - ./bin/**
+  - ./out/**
+  - ./build.statement.json

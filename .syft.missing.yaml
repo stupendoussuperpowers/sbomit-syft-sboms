@@ -1,0 +1,19 @@
+# Expected to FAIL (exit 1): a named attestation found nowhere fails the scan, even next to one that exists.
+# Run: ./bin/syft scan dir:. -c .syft.missing.yaml
+sbomit:
+  enable: true
+  attestations:
+    - build.attestation.json
+    - does-not-exist.attestation.json
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-missing.log
+
+output:
+  - syft-table
+  - json=out/sbom-missing.json
+
+exclude:
+  - ./bin/**
+  - ./out/**
