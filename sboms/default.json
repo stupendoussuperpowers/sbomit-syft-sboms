@@ -1057,8 +1057,8 @@
       "metadata": {
         "mode": 644,
         "type": "RegularFile",
-        "userID": 501,
-        "groupID": 20,
+        "userID": 0,
+        "groupID": 0,
         "mimeType": "application/json",
         "size": 1254300
       },
@@ -1081,8 +1081,8 @@
       "metadata": {
         "mode": 644,
         "type": "RegularFile",
-        "userID": 501,
-        "groupID": 20,
+        "userID": 0,
+        "groupID": 0,
         "mimeType": "text/plain",
         "size": 128
       },
@@ -1220,6 +1220,7 @@
           "redis-binary",
           "valkey-binary",
           "nodejs-binary",
+          "nodejs-binary-lib",
           "busybox-binary",
           "util-linux-binary",
           "haproxy-binary",
@@ -1308,7 +1309,7 @@
         },
         "golang": {
           "capture-symbols": "none",
-          "local-mod-cache-dir": "/Users/sanchitsahay/go/pkg/mod",
+          "local-mod-cache-dir": "/root/go/pkg/mod",
           "local-vendor-dir": "",
           "main-module-version": {
             "from-build-settings": true,
@@ -1328,7 +1329,7 @@
           "include-indexed-archives": true,
           "include-unindexed-archives": false,
           "maven-base-url": "https://repo1.maven.org/maven2",
-          "maven-localrepository-dir": "/Users/sanchitsahay/.m2/repository",
+          "maven-localrepository-dir": "/root/.m2/repository",
           "max-depth": 0,
           "max-disk-bytes": 0,
           "max-memory-bytes": 0,

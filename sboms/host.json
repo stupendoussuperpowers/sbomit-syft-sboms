@@ -1,15 +1,15 @@
 {
   "artifacts": [
     {
-      "id": "e819ae9aa6153dfc",
+      "id": "20eca9291975872c",
       "name": "build",
       "version": "1.6.1",
       "type": "python",
       "foundBy": "sbomit",
       "locations": [
         {
-          "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
-          "accessPath": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
+          "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
+          "accessPath": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
           "annotations": {
             "evidence": "primary"
           }
@@ -331,15 +331,15 @@
       }
     },
     {
-      "id": "d5d0791cf8058dc1",
+      "id": "3e8e8164973a44d7",
       "name": "packaging",
       "version": "26.4",
       "type": "python",
       "foundBy": "sbomit",
       "locations": [
         {
-          "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
-          "accessPath": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
+          "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
+          "accessPath": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
           "annotations": {
             "evidence": "primary"
           }
@@ -400,15 +400,15 @@
       "purl": "pkg:pypi/packaging@26.4"
     },
     {
-      "id": "1a6993051c9efb8d",
+      "id": "4f38b266c7599f44",
       "name": "pip",
       "version": "25.1.1",
       "type": "python",
       "foundBy": "sbomit",
       "locations": [
         {
-          "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
-          "accessPath": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
+          "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
+          "accessPath": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
           "annotations": {
             "evidence": "primary"
           }
@@ -481,15 +481,15 @@
       "purl": "pkg:pypi/pip@25.1.1"
     },
     {
-      "id": "a53ac0805cc2ace8",
+      "id": "8e6ed1d4f001fa4f",
       "name": "pyproject-hooks",
       "version": "1.3.3",
       "type": "python",
       "foundBy": "sbomit",
       "locations": [
         {
-          "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
-          "accessPath": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
+          "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
+          "accessPath": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
           "annotations": {
             "evidence": "primary"
           }
@@ -630,15 +630,15 @@
       "purl": "pkg:pypi/pyproject-hooks@1.3.3"
     },
     {
-      "id": "886ab480b0e83e88",
+      "id": "01b39cf58c758bf8",
       "name": "setuptools",
       "version": "84.2.1",
       "type": "python",
       "foundBy": "sbomit",
       "locations": [
         {
-          "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
-          "accessPath": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json",
+          "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
+          "accessPath": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json",
           "annotations": {
             "evidence": "primary"
           }
@@ -657,46 +657,16 @@
   ],
   "artifactRelationships": [
     {
-      "parent": "1a6993051c9efb8d",
-      "child": "8dcbf4c98a725b94",
-      "type": "evident-by",
-      "metadata": {
-        "evidence": [
-          {
-            "artifact": false,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "405c63d6d2e993c8465ab8102d1849614a70a3fd45a81af8dce4f4b2b2197265"
-              }
-            ],
-            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/pip-25.1.1.dist-info/METADATA",
-            "pkgMgr": "pip",
-            "source": "path"
-          }
-        ],
-        "kind": "in-toto-attestation"
-      }
-    },
-    {
-      "parent": "1a6993051c9efb8d",
-      "child": "8dcbf4c98a725b94",
+      "parent": "01b39cf58c758bf8",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "kind": "primary"
       }
     },
     {
-      "parent": "5c271804936d3605",
-      "child": "26ca2b7dc025d550",
-      "type": "evident-by",
-      "metadata": {
-        "kind": "primary"
-      }
-    },
-    {
-      "parent": "886ab480b0e83e88",
-      "child": "8dcbf4c98a725b94",
+      "parent": "01b39cf58c758bf8",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "evidence": [
@@ -748,24 +718,176 @@
       }
     },
     {
-      "parent": "886ab480b0e83e88",
-      "child": "8dcbf4c98a725b94",
+      "parent": "20eca9291975872c",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "kind": "primary"
       }
     },
     {
-      "parent": "a53ac0805cc2ace8",
-      "child": "8dcbf4c98a725b94",
+      "parent": "20eca9291975872c",
+      "child": "9fdbbb84f1464904",
+      "type": "evident-by",
+      "metadata": {
+        "evidence": [
+          {
+            "artifact": false,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0"
+              }
+            ],
+            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/build-1.6.1.dist-info/METADATA",
+            "pkgMgr": "pip",
+            "source": "path"
+          },
+          {
+            "artifact": true,
+            "digests": [],
+            "location": "/tmp/pip-unpack-hoy9yeil/build-1.6.1-py3-none-any.whl",
+            "pkgMgr": "pip",
+            "source": "path"
+          },
+          {
+            "artifact": true,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7"
+              }
+            ],
+            "location": "https://files.pythonhosted.org:443/packages/ad/9b/9fb3585dabcd73a1b2a6267f63f62649347c9e6d072c9fde365b105abb2c/build-1.6.1-py3-none-any.whl",
+            "pkgMgr": "pip",
+            "source": "network"
+          },
+          {
+            "artifact": false,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0"
+              }
+            ],
+            "location": "https://files.pythonhosted.org:443/packages/ad/9b/9fb3585dabcd73a1b2a6267f63f62649347c9e6d072c9fde365b105abb2c/build-1.6.1-py3-none-any.whl.metadata",
+            "pkgMgr": "pip",
+            "source": "network"
+          }
+        ],
+        "kind": "in-toto-attestation"
+      }
+    },
+    {
+      "parent": "3e8e8164973a44d7",
+      "child": "9fdbbb84f1464904",
+      "type": "evident-by",
+      "metadata": {
+        "evidence": [
+          {
+            "artifact": false,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+              }
+            ],
+            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/packaging-26.4.dist-info/METADATA",
+            "pkgMgr": "pip",
+            "source": "path"
+          },
+          {
+            "artifact": true,
+            "digests": [],
+            "location": "/tmp/pip-unpack-hoy9yeil/packaging-26.4-py3-none-any.whl",
+            "pkgMgr": "pip",
+            "source": "path"
+          },
+          {
+            "artifact": true,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+              }
+            ],
+            "location": "https://files.pythonhosted.org:443/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+            "pkgMgr": "pip",
+            "source": "network"
+          },
+          {
+            "artifact": false,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
+              }
+            ],
+            "location": "https://files.pythonhosted.org:443/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl.metadata",
+            "pkgMgr": "pip",
+            "source": "network"
+          }
+        ],
+        "kind": "in-toto-attestation"
+      }
+    },
+    {
+      "parent": "3e8e8164973a44d7",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "kind": "primary"
       }
     },
     {
-      "parent": "a53ac0805cc2ace8",
-      "child": "8dcbf4c98a725b94",
+      "parent": "4f38b266c7599f44",
+      "child": "9fdbbb84f1464904",
+      "type": "evident-by",
+      "metadata": {
+        "evidence": [
+          {
+            "artifact": false,
+            "digests": [
+              {
+                "algorithm": "sha256",
+                "value": "405c63d6d2e993c8465ab8102d1849614a70a3fd45a81af8dce4f4b2b2197265"
+              }
+            ],
+            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/pip-25.1.1.dist-info/METADATA",
+            "pkgMgr": "pip",
+            "source": "path"
+          }
+        ],
+        "kind": "in-toto-attestation"
+      }
+    },
+    {
+      "parent": "4f38b266c7599f44",
+      "child": "9fdbbb84f1464904",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "5c271804936d3605",
+      "child": "26ca2b7dc025d550",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "8e6ed1d4f001fa4f",
+      "child": "9fdbbb84f1464904",
+      "type": "evident-by",
+      "metadata": {
+        "kind": "primary"
+      }
+    },
+    {
+      "parent": "8e6ed1d4f001fa4f",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "evidence": [
@@ -826,7 +948,22 @@
     },
     {
       "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
-      "child": "1a6993051c9efb8d",
+      "child": "01b39cf58c758bf8",
+      "type": "contains"
+    },
+    {
+      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+      "child": "20eca9291975872c",
+      "type": "contains"
+    },
+    {
+      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+      "child": "3e8e8164973a44d7",
+      "type": "contains"
+    },
+    {
+      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
+      "child": "4f38b266c7599f44",
       "type": "contains"
     },
     {
@@ -836,12 +973,7 @@
     },
     {
       "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
-      "child": "886ab480b0e83e88",
-      "type": "contains"
-    },
-    {
-      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
-      "child": "a53ac0805cc2ace8",
+      "child": "8e6ed1d4f001fa4f",
       "type": "contains"
     },
     {
@@ -851,79 +983,8 @@
     },
     {
       "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
-      "child": "d5d0791cf8058dc1",
-      "type": "contains"
-    },
-    {
-      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
       "child": "e141b753fb803ffa",
       "type": "contains"
-    },
-    {
-      "parent": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8",
-      "child": "e819ae9aa6153dfc",
-      "type": "contains"
-    },
-    {
-      "parent": "d5d0791cf8058dc1",
-      "child": "8dcbf4c98a725b94",
-      "type": "evident-by",
-      "metadata": {
-        "evidence": [
-          {
-            "artifact": false,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
-              }
-            ],
-            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/packaging-26.4.dist-info/METADATA",
-            "pkgMgr": "pip",
-            "source": "path"
-          },
-          {
-            "artifact": true,
-            "digests": [],
-            "location": "/tmp/pip-unpack-hoy9yeil/packaging-26.4-py3-none-any.whl",
-            "pkgMgr": "pip",
-            "source": "path"
-          },
-          {
-            "artifact": true,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
-              }
-            ],
-            "location": "https://files.pythonhosted.org:443/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
-            "pkgMgr": "pip",
-            "source": "network"
-          },
-          {
-            "artifact": false,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "f2fe7a3440ed0e67f703ec9cf0275c9f9b27be0eae3844258606caa7b0c56d62"
-              }
-            ],
-            "location": "https://files.pythonhosted.org:443/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl.metadata",
-            "pkgMgr": "pip",
-            "source": "network"
-          }
-        ],
-        "kind": "in-toto-attestation"
-      }
-    },
-    {
-      "parent": "d5d0791cf8058dc1",
-      "child": "8dcbf4c98a725b94",
-      "type": "evident-by",
-      "metadata": {
-        "kind": "primary"
-      }
     },
     {
       "parent": "e141b753fb803ffa",
@@ -935,7 +996,7 @@
     },
     {
       "parent": "e141b753fb803ffa",
-      "child": "8dcbf4c98a725b94",
+      "child": "9fdbbb84f1464904",
       "type": "evident-by",
       "metadata": {
         "evidence": [
@@ -985,85 +1046,14 @@
         ],
         "kind": "in-toto-attestation"
       }
-    },
-    {
-      "parent": "e819ae9aa6153dfc",
-      "child": "8dcbf4c98a725b94",
-      "type": "evident-by",
-      "metadata": {
-        "kind": "primary"
-      }
-    },
-    {
-      "parent": "e819ae9aa6153dfc",
-      "child": "8dcbf4c98a725b94",
-      "type": "evident-by",
-      "metadata": {
-        "evidence": [
-          {
-            "artifact": false,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0"
-              }
-            ],
-            "location": "/mnt/utm-share/witness-playground/sybomit/.build/build-venv/lib/python3.14/site-packages/build-1.6.1.dist-info/METADATA",
-            "pkgMgr": "pip",
-            "source": "path"
-          },
-          {
-            "artifact": true,
-            "digests": [],
-            "location": "/tmp/pip-unpack-hoy9yeil/build-1.6.1-py3-none-any.whl",
-            "pkgMgr": "pip",
-            "source": "path"
-          },
-          {
-            "artifact": true,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "ecd351a4be9d35a9eaaba244a7687143c9c7d4aea6ac964e7e7ddab20cbcf4e7"
-              }
-            ],
-            "location": "https://files.pythonhosted.org:443/packages/ad/9b/9fb3585dabcd73a1b2a6267f63f62649347c9e6d072c9fde365b105abb2c/build-1.6.1-py3-none-any.whl",
-            "pkgMgr": "pip",
-            "source": "network"
-          },
-          {
-            "artifact": false,
-            "digests": [
-              {
-                "algorithm": "sha256",
-                "value": "f3623590844a25dcf308a71a988c73e293b7ef779a1f43acb83ad1be218d61a0"
-              }
-            ],
-            "location": "https://files.pythonhosted.org:443/packages/ad/9b/9fb3585dabcd73a1b2a6267f63f62649347c9e6d072c9fde365b105abb2c/build-1.6.1-py3-none-any.whl.metadata",
-            "pkgMgr": "pip",
-            "source": "network"
-          }
-        ],
-        "kind": "in-toto-attestation"
-      }
     }
   ],
   "files": [
     {
-      "id": "8dcbf4c98a725b94",
+      "id": "9fdbbb84f1464904",
       "location": {
-        "path": "/Users/sanchitsahay/code/utm-share/witness-playground/sybomit/build.attestation.json"
-      },
-      "digests": [
-        {
-          "algorithm": "sha1",
-          "value": "4fed76afea2f24ba01b6e25d98c74f38d7c05597"
-        },
-        {
-          "algorithm": "sha256",
-          "value": "f10e4c4d64b0b909e139f8efba896015dad1448fa140753a95e28638e03db050"
-        }
-      ]
+        "path": "/mnt/utm-share/witness-playground/sybomit/build.attestation.json"
+      }
     },
     {
       "id": "26ca2b7dc025d550",
@@ -1073,8 +1063,8 @@
       "metadata": {
         "mode": 644,
         "type": "RegularFile",
-        "userID": 501,
-        "groupID": 20,
+        "userID": 0,
+        "groupID": 0,
         "mimeType": "text/plain",
         "size": 128
       },
@@ -1212,6 +1202,7 @@
           "redis-binary",
           "valkey-binary",
           "nodejs-binary",
+          "nodejs-binary-lib",
           "busybox-binary",
           "util-linux-binary",
           "haproxy-binary",
@@ -1300,7 +1291,7 @@
         },
         "golang": {
           "capture-symbols": "none",
-          "local-mod-cache-dir": "/Users/sanchitsahay/go/pkg/mod",
+          "local-mod-cache-dir": "/root/go/pkg/mod",
           "local-vendor-dir": "",
           "main-module-version": {
             "from-build-settings": true,
@@ -1320,7 +1311,7 @@
           "include-indexed-archives": true,
           "include-unindexed-archives": false,
           "maven-base-url": "https://repo1.maven.org/maven2",
-          "maven-localrepository-dir": "/Users/sanchitsahay/.m2/repository",
+          "maven-localrepository-dir": "/root/.m2/repository",
           "max-depth": 0,
           "max-disk-bytes": 0,
           "max-memory-bytes": 0,
