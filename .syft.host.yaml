@@ -1,5 +1,5 @@
-# Host path: the file is excluded from the scan target, so the name matches nothing there and is read
-# from the host instead (relative to where syft runs).
+# Host path: build.attestation.json is excluded from the scan target below, so the name matches nothing
+# there and the file is read from the host instead (relative to where syft runs).
 # Run: ./bin/syft scan dir:. -c .syft.host.yaml
 sbomit:
   enable: true
@@ -17,4 +17,8 @@ output:
 exclude:
   - ./bin/**
   - ./out/**
+  - ./.build/** # the build venv: syft would catalog it
+  - ./dist/**
+  - ./build/**
+  - ./src/*.egg-info/** # written by the build: syft would catalog the project itself
   - ./build.attestation.json

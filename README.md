@@ -1,16 +1,21 @@
 # sybomit
 
-A small repo for trying out [SBOMit](https://github.com/sbomit/sbomit) in syft: enriching (and optionally
-pruning) an SBOM using the in-toto/witness attestation of the build that produced it.
+Try out [SBOMit](https://github.com/sbomit/sbomit) in syft: enrich (and optionally prune) an SBOM using the
+in-toto/witness attestation of the build that produced it.
 
-`build.attestation.json` is a signed witness attestation of this `pip install`, with a network trace:
+The project here is the `python-conditional-dependencies` controlled example from the SBOMit SCORED '26
+evaluation. Its `requirements.txt` guards each dependency with an environment marker:
 
-```bash
-pip install --no-cache-dir --no-deps \
-  build==1.6.1 cffi==2.0.0 attrs==26.1.0 idna==3.7 six==1.16.0 rich==13.7.1 semver==3.0.1
+```
+idna==3.18; sys_platform == "linux"
+colorama==0.4.6; sys_platform == "win32"
+importlib-metadata==8.7.1; python_version < "3.10"
 ```
 
-The manifests in this repo are chosen to disagree with that build in specific ways (see [Cases](#cases)).
+A static scan can't know which of these a build installs, so syft reports all three. `build.py` creates a
+venv, installs the requirements and the build tools, and builds a wheel. On Linux with Python 3.14, only
+`idna` applies. `build.attestation.json` is a signed witness attestation of that build, with an eBPF trace
+of the files it touched and a trace of its network traffic.
 
 ## Setup
 
@@ -23,29 +28,43 @@ go -C ../syft build -o "$PWD/bin/syft" ./cmd/syft
 
 ## Run
 
-Each `.syft.<name>.yaml` is one scenario. Every run writes `out/sbom-<name>.json` and a debug log
-`out/scan-<name>.log`.
+Each `.syft.<name>.yaml` is one scenario. `./run.sh` runs them all and writes a pretty-printed SBOM per
+scenario to `sboms/<name>.json`, with a debug log in `out/scan-<name>.log`. To run one:
 
 ```bash
 ./bin/syft scan dir:.                        # default: .syft.yaml (every option annotated)
 ./bin/syft scan dir:. -c .syft.prune.yaml    # any scenario
-
-for c in .syft.*.yaml; do ./bin/syft scan dir:. -c "$c" > /dev/null; done   # all of them
 ```
 
-| config | what it shows | result |
+| scenario | what it shows | packages |
 |---|---|---|
-| `.syft.yaml` | default: attestations auto-discovered in the scan target | 4 added, 6 corroborated, 14 packages |
-| `off` | baseline with SBOMit off | 10 packages |
-| `intree` | the attestation named explicitly | same as default |
-| `outside-globs` | a named in-tree file the default globs wouldn't pick up (`build.statement.json`, the same statement without its DSSE envelope) | same as default |
-| `host` | a name matching nothing in the scan target (it's excluded) is read from the host | same as default; the location has no leading `/` |
-| `mixed` | one attestation from the scan target, one from the host | both used, 16 corroborations |
+| `off` | baseline: syft alone | `idna`, `colorama`, `importlib-metadata` |
+| `default` | the attestation is auto-discovered in the scan target | 8: `idna` corroborated, 5 build inputs added (`build`, `packaging`, `pip`, `pyproject-hooks`, `setuptools`) |
+| `intree` | the in-tree attestation named explicitly | same as default |
+| `host` | a name matching nothing in the scan target (it's excluded) is read from the host | same as default; the attestation is recorded at its absolute path, with digests |
 | `missing` | an existing attestation next to one that doesn't exist | **fails** (exit 1): `unable to read attestation "does-not-exist.attestation.json"` |
-| `prune` | prune packages no attestation corroborates | 4 pruned (npm `web` and `semver`, `attrs` 25.0.0, `idna` 3.6), 10 packages |
-| `intree-prune` | explicit attestation and prune | same as `prune` |
-| `accept` | `pip: [path, download]` | same as default: pip downloads add nothing here |
-| `accept-strict` | `pip: [download]` with prune | 4 rejected, 10 pruned, 0 packages: none of pip's download evidence is accepted on its own |
+| `prune` | prune what the attestation doesn't corroborate | 6: `colorama` and `importlib-metadata` removed |
+| `accept-download` | `pip: [download]` with prune: only packages pip downloaded count | 5: as prune, minus `pip` |
+
+In `accept-download`, `pip` is dropped because the venv came with its bundled copy, so the build never
+downloaded it. Everything else was fetched from PyPI.
+
+## What happens
+
+**Enrich.** The attestation shows the build installing `idna` 3.18 into the venv and fetching it from PyPI,
+so syft's `idna` is corroborated. It gets an `evident-by` relationship to the attestation that carries the
+evidence and digests. The build also installed tools no manifest mentions (`build`, `setuptools`, ...).
+Those are added, since they ran during the build and shaped the wheel.
+
+**Prune.** The attestation defines what the build was. `colorama` and `importlib-metadata` are declared,
+but their markers didn't match, so the build never installed them and prune removes them. Prune only
+touches ecosystems sbomit can resolve (pypi, conda, golang, cargo, npm, maven), and never removes a package
+without a version, since there's nothing to match it against.
+
+**Accept rules.** Per package manager, `accept` sets which evidence alone is enough to add a package or
+keep it from prune: `path` (an attested file the package installed) or `download` (the registry artifact
+was fetched). The defaults are `'*': [path]` and `npm: [path, download]`. Entries override them key by
+key.
 
 ## Inspect
 
@@ -54,44 +73,27 @@ for c in .syft.*.yaml; do ./bin/syft scan dir:. -c "$c" > /dev/null; done   # al
 grep 'sbomit:' out/scan-prune.log | sed -E 's/^.*sbomit:/sbomit:/'
 
 # what changed against the baseline
-diff <(jq -r '.artifacts[] | "\(.name)@\(.version) \(.type) \(.foundBy)"' out/sbom-off.json | sort) \
-     <(jq -r '.artifacts[] | "\(.name)@\(.version) \(.type) \(.foundBy)"' out/sbom-prune.json | sort)
+diff <(jq -r '.artifacts[] | "\(.name)@\(.version) \(.foundBy)"' sboms/off.json | sort) \
+     <(jq -r '.artifacts[] | "\(.name)@\(.version) \(.foundBy)"' sboms/prune.json | sort)
 
-# which packages are linked to an attestation, and where syft found them
-jq -r '(.artifacts | map({key: .id, value: .}) | from_entries) as $a
-  | .artifactRelationships[] | select(.metadata.kind == "in-toto-attestation") | $a[.parent]
-  | "\(.name)@\(.version) \(.type) \(.locations[0].path)"' out/sbom.json | sort -u
+# the evidence the attestation recorded for idna
+jq '(.artifacts | map({key: .id, value: .name}) | from_entries) as $a
+  | .artifactRelationships[] | select(.metadata.kind == "in-toto-attestation" and $a[.parent] == "idna")
+  | .metadata.evidence' sboms/default.json
 ```
-
-## Cases
-
-| Built | In this repo | Case | Default | With prune |
-|---|---|---|---|---|
-| `build` 1.6.1 | `services/api` | exact match | corroborated | kept |
-| `six` 1.16.0 | `services/api` | exact match | corroborated | kept |
-| `cffi` 2.0.0 | `services/api`, `services/worker`, `venv` | duplicates | all three corroborated | kept |
-| `attrs` 26.1.0 | 25.0.0 in `services/legacy` | A@X vs A@Y | 26.1.0 added, 25.0.0 untouched | 25.0.0 pruned |
-| `idna` 3.7 | 3.7 in `services/api`, 3.6 in `services/legacy` | both versions present | only 3.7 corroborated | 3.6 pruned |
-| `rich` 13.7.1 | nowhere | new package | added | kept |
-| `semver` 3.0.1 (pypi) | 3.0.1 (npm) in `web` | same name, other ecosystem | pypi added, npm untouched | npm pruned |
-| `pip` 24.0 | nowhere | build tool from the venv itself | added | kept |
-
-`web/` is a second build target the attestation doesn't cover. That's what prune is for: the attestation
-defines the build's scope, so `web/`'s npm packages are dropped.
 
 ## Regenerating the attestation
 
-`./run.sh <signing-key.pem>` reruns the build under witness. It's Linux only and needs root for the eBPF
-trace. The attestation records the build machine's environment (hostname, env vars).
-
-## Images and layers
-
-Directory scans have no layers. For real layer IDs, build the image and scan that:
+On Linux with [witness](https://github.com/in-toto/witness), as root for the eBPF tracer:
 
 ```bash
-docker build -t sbomit-testbed .
-./bin/syft scan docker:sbomit-testbed --select-catalogers +python-package-cataloger
+sudo -E env "PATH=$PATH" ./generate-att.sh <signing-key.pem>
+SYFT=./bin/syft-linux ./run.sh   # with a Linux build of syft
 ```
 
-Image scans don't read `requirements.txt` by default, hence `--select-catalogers`. Without it nothing
-matches, and every attested package is added as new.
+`generate-att.sh` creates a CA for witness's network-trace proxy on first run, in `witness_nettrace_proxy/`,
+and points pip at it. It records only the material, command-run, network-trace and product attestors. It
+doesn't record witness's default environment and git attestors (hostname, env vars).
+
+The build leaves `.build/`, `build/`, `dist/` and `src/*.egg-info` in the tree. The configs exclude them;
+otherwise syft would catalog the build's own venv and the project itself.

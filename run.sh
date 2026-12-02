@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
-# Regenerate build.attestation.json. Linux only: needs witness, and root for the eBPF network trace.
-# Usage: ./run.sh <signing-key.pem>
-set -euo pipefail
-key=${1:?usage: ./run.sh <signing-key.pem>}
+# Run every scenario config, then pretty-print each SBOM it wrote (out/sbom-<name>.json) to sboms/<name>.json.
+# Debug logs stay in out/scan-<name>.log.
+# Usage: ./run.sh            (SYFT=./bin/syft-linux ./run.sh on the VM)
+set -uo pipefail
+cd "$(dirname "$0")"
+syft=${SYFT:-./bin/syft}
+mkdir -p sboms out
 
-# A fresh venv outside the repo, so the attested install paths don't exist in the scanned tree.
-rm -rf /tmp/tenv && python3 -m venv /tmp/tenv
-
-witness run --step docker-build -o build.attestation.json \
-	--trace \
-	--attestor-command-run-trace-backend=ebpf \
-	--signer-file-key-path "$key" \
-	-- /tmp/tenv/bin/pip install --no-cache-dir --no-deps \
-	build==1.6.1 cffi==2.0.0 attrs==26.1.0 idna==3.7 six==1.16.0 rich==13.7.1 semver==3.0.1
+for config in .syft*.yaml; do
+	name=${config#.syft.}
+	name=${name%yaml}
+	name=${name%.}
+	name=${name:-default}
+	if "$syft" scan dir:. -c "$config" > /dev/null 2>&1; then
+		sbom=out/sbom-$name.json
+		[[ $name == default ]] && sbom=out/sbom.json
+		jq . "$sbom" > "sboms/$name.json"
+		echo "ok      $config -> sboms/$name.json"
+	else
+		echo "failed  $config (expected for .syft.missing.yaml)"
+	fi
+done

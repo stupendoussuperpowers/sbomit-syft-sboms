@@ -2,3 +2,11 @@ bin/
 out/*
 !out/.gitkeep
 .DS_Store
+*.pem
+.build/
+dist/
+build/
+*.egg-info/
+__pycache__/
+src/conditional_dependency_demo/_selected.py
+witness_nettrace_proxy/

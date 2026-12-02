@@ -1,0 +1,24 @@
+# Accept rules: only downloads count for pip (installed paths are ignored), with prune. Keys left out
+# keep their defaults ('*': [path], npm: [path, download]).
+# Run: ./bin/syft scan dir:. -c .syft.accept-download.yaml
+sbomit:
+  enable: true
+  prune: true
+  accept:
+    pip: [download]
+
+log:
+  level: debug # sbomit's [+]/[~]/[-]/[x] decisions are debug lines
+  file: out/scan-accept-download.log
+
+output:
+  - syft-table
+  - json=out/sbom-accept-download.json
+
+exclude:
+  - ./bin/**
+  - ./out/**
+  - ./.build/** # the build venv: syft would catalog it
+  - ./dist/**
+  - ./build/**
+  - ./src/*.egg-info/** # written by the build: syft would catalog the project itself

@@ -17,3 +17,7 @@ output:
 exclude:
   - ./bin/**
   - ./out/**
+  - ./.build/** # the build venv: syft would catalog it
+  - ./dist/**
+  - ./build/**
+  - ./src/*.egg-info/** # written by the build: syft would catalog the project itself
